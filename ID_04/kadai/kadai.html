@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja"> <!-- 告诉浏览器这是一个日语网页，有助于日文字体的正确渲染和规范 -->
+<head>
+    <meta charset="UTF-8"> <!-- 设置字符编码为 UTF-8，防止网页文字出现乱码 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- 作用：让网页在手机等不同屏幕宽度的设备上也能正常缩放显示 -->
+    <title>情報デザイン演習Ⅱ - kadai</title> <!-- 作用：设置浏览器标签页上显示的网页标题 -->
+    
+    <!-- 引入 Google Fonts 上的 M PLUS Rounded 1c 字体（按照实操指南，先“借”字体） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 关键步骤：链接我们自己编写的 CSS 文件（给 HTML 穿上“衣服”进行美化） -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 用一个大容器(container)把所有内容包裹起来，方便在 CSS 里统一控制网页的宽度和居中显示 -->
+    <div class="container">
+        
+        <!-- h1 是网页的主标题，通常一个页面只用一次，用来点明核心主题 -->
+        <h1>ジブリ映画の魅力と分析</h1>
+        
+        <!-- h2 是副标题，用来划分文章的结构层级 -->
+        <h2>『もののけ姫』における自然と人間の共存</h2>
+        
+        <!-- p 标签用来包裹普通的正文段落文字 -->
+        <p>
+            本作は、自然と人間の対立、そして共存という深いテーマを探求しています。
+            キャラクターの描写や壮大な音楽を通じて、観客に強烈なメッセージを伝えます。
+        </p>
+
+        <!-- 给这个 div 添加了一个名为 highlight-box 的类(class)，为了在 CSS 里专门针对这块内容做高亮卡片设计 -->
+        <div class="highlight-box">
+            <p>「生きろ、そなたは美しい。」</p>
+        </div>
+        
+    </div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+/* 消除浏览器给 body 默认添加的 8px 外边距，去掉四周白边 */
+/* ------------------------------ */
+
+body {
+    margin: 0px;
+}
+
+header {
+    background-color: red;
+    height: 100px;
+}
+
+main {
+    background-color: rgb(182, 182, 254);
+    height: 100vh;
+}
+
+footer {
+    background-color: rgb(105, 150, 105);
+    height: 50px;
+}
+
+/* 群组选择器：同时给 header, main, footer 添加 20px 内边距 */
+header, main, footer {
+    padding: 20px;
+}
+
+/* 让导航栏里的文字/行内元素靠右对齐 */
+nav {
+    text-align: right;
+}
+
+/* 让原本竖着排的 li 列表项去掉黑点、变成横向排列，并拉开间距 */
+li {
+    list-style: none;
+    display: inline;
+    margin-left: 40px;
+}
+
+/* 让页脚的版权文字居中显示 */
+.copyright {
+    text-align: center;
+}
+
+/* 图片向右浮动靠拢 */
+img {
+    float: right;
+}
+
+.clear {
+    clear: both;
+}

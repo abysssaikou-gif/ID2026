@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>练习2：Flexbox横向排列</title>
+    <style>
+        /* 【大收纳箱（父盒子）的设置】 */
+        .big-box {
+            display: flex;          /* ✨核心魔法：命令里面的子盒子横向并排，且自动等高！ */
+            flex-wrap: wrap;        /* 如果一行塞不下，允许自动折到下一行 */
+            gap: 20px;              /* 小盒子与小盒子之间，自动留出 20像素 的缝隙 */
+            background-color: #eee; /* 给大收纳箱涂个浅灰色底，方便看清范围 */
+            padding: 20px;          /* 大收纳箱内壁留出 20像素 呼吸空间 */
+        }
+
+        /* 【里面的小盒子（子盒子）的设置】 */
+        .small-box {
+            background-color: orange; /* 小盒子涂成橘黄色 */
+            width: 200px;             /* 每个小盒子宽 200像素 */
+            padding: 15px;            /* 小盒子内部四周留白 15像素 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 外层大收纳箱（父盒子）：贴上 big-box 名牌 -->
+    <div class="big-box">
+
+        <!-- 里面装 4 个小盒子（子盒子）：都贴上 small-box 名牌 -->
+        <div class="small-box">
+            <h3>小盒子 1</h3>
+            <p>我只有一行短字。</p>
+        </div>
+
+        <div class="small-box">
+            <h3>小盒子 2</h3>
+            <p>我的字特别多！你看我写了一行又一行，把我自己撑得很高，而且旁边的小盒子1、3、4也会自动跟着我变高！</p>
+        </div>
+
+        <div class="small-box">
+            <h3>小盒子 3</h3>
+            <p>我也是短字。</p>
+        </div>
+
+        <div class="small-box">
+            <h3>小盒子 4</h3>
+            <p>当浏览器窗口缩窄、一行放不下4个盒子时，我会自动折到下一行去！</p>
+        </div>
+
+    </div>
+</body>
+</html>

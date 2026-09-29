@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>4. Media Query (range-syntax) & Responsive Grid</title>
+    <style>
+        body {
+            margin: 20px;
+            font-family: sans-serif;
+        }
+
+        /* ========== 1. 课件第31页老师的官方示例代码（测试 range-syntax 变色） ========== */
+        .color-box {
+            height: 30vh;
+            color: white;
+            font-size: 24px;
+            padding: 20px;
+            margin-bottom: 30px;
+
+            /* ✨ 结合第32页的「CSSネスト（CSS嵌套）」写法，直接把子标签 p 写在父盒子内部！ */
+            p {
+                font-weight: bold;
+            }
+        }
+
+        /* 当窗口宽度 < 800px（手机窄屏）时：背景变绿色 */
+        @media screen and (width < 800px) {
+            .color-box {
+                background-color: green;
+            }
+        }
+
+        /* 当窗口宽度在 800px ～ 1000px 之间（平板中屏）时：背景变红色 */
+        @media screen and (800px <= width <= 1000px) {
+            .color-box {
+                background-color: red;
+            }
+        }
+
+        /* 当窗口宽度 > 1000px（电脑宽屏）时：背景变蓝色 */
+        @media screen and (1000px < width) {
+            .color-box {
+                background-color: blue;
+            }
+        }
+
+        /* ========== 2. 课件第33页演示：用媒体查询更改 Grid 区域实现响应式布局 ========== */
+        .responsive-grid {
+            display: grid;
+            gap: 10px;
+            /* 默认电脑端（宽屏）：2列布局，主内容在左、侧边栏在右 */
+            grid-template-columns: 3fr 1fr;
+            grid-template-areas:
+                "header header"
+                "main   side"
+                "footer footer";
+        }
+
+        /* ✨ 当屏幕宽度小于 800px（手机端）时：只需改写 grid 区域，瞬间变成单列竖排！ */
+        @media screen and (width < 800px) {
+            .responsive-grid {
+                grid-template-columns: 1fr; /* 改为只有 1 列 */
+                grid-template-areas:
+                    "header"
+                    "main"
+                    "side"
+                    "footer";
+            }
+        }
+
+        .g-header { grid-area: header; background: #ffc9c9; padding: 15px; }
+        .g-main   { grid-area: main;   background: #b2f2bb; padding: 30px 15px; }
+        .g-side   { grid-area: side;   background: #ffec99; padding: 15px; }
+        .g-footer { grid-area: footer; background: #d0bfff; padding: 15px; }
+    </style>
+</head>
+<body>
+    <h2>1. スライド31ページ：ウィンドウ幅を変えて色が変わるか試してみよう！</h2>
+    <div class="color-box">
+        <p>Hello（ブラウザの横幅をマウスで縮めたり広げたりしてみてね！）</p>
+        <p>800px未満＝緑 / 800px〜1000px＝赤 / 1000px超＝青</p>
+    </div>
+
+    <h2>2. スライド33ページ：メディアクエリでGridのエリアを変更するレスポンシブ対応</h2>
+    <div class="responsive-grid">
+        <div class="g-header">Header</div>
+        <div class="g-main">Main（800px未満になると1列に並び替わります！）</div>
+        <div class="g-side">Side（スマホ幅ではMainの下へ移動）</div>
+        <div class="g-footer">Footer</div>
+    </div>
+</body>
+</html>

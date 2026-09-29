@@ -1,0 +1,78 @@
+@charset "UTF-8";
+
+/* 消除浏览器四周默认的白边 */
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+/* ================= 【第一层：外层 CSS Grid 二维网格设置】 ================= */
+.container {
+    display: grid; /* 开启二维网格模式 */
+
+    /* 竖着切成 3 列：左列宽 100px，中间主区占满剩余宽度(1fr)，右列宽 150px */
+    grid-template-columns: 100px 1fr 150px;
+
+    /* 横着切成 3 行：顶行高 50px，中间行高至少 600px(或自动撑开)，底行高 50px */
+    grid-template-rows: 50px minmax(600px, auto) 50px;
+
+    /* ✨画出 3行 × 3列 的区域地图（同名相邻格子会自动合并！） */
+    grid-template-areas:
+        "title  title  ad"
+        "nav    main   side"
+        "footer footer footer";
+}
+
+/* 让 6 个大区块对号入座住进上面的地图，并涂上跟投影仪一模一样的颜色，grid-area 网格区域 */
+.item-title {
+    background-color: #d4ed91; /* 浅黄绿色 */
+    grid-area: title;          /* 住进地图的 title 地盘（横跨前2格） */
+}
+
+.item-ad {
+    background-color: #a8e6cf; /* 薄荷绿色 */
+    grid-area: ad;             /* 住进地图的 ad 地盘（右上角第3格） */
+}
+
+.item-nav {
+    background-color: #8ecae6; /* 浅天蓝色 */
+    grid-area: nav;            /* 住进地图的 nav 地盘（中间行左格） */
+}
+
+.item-main {
+    background-color: #7cfc00; /* 亮草绿色 */
+    grid-area: main;           /* 住进地图的 main 地盘（正中央大格） */
+    padding: 10px;             /* 主区内部留出一点边距 */
+}
+
+.item-side {
+    background-color: #ffcad4; /* 浅粉红色 */
+    grid-area: side;           /* 住进地图的 side 地盘（中间行右格） */
+}
+
+.item-footer {
+    background-color: #bde0fe; /* 浅灰蓝色 */
+    grid-area: footer;         /* 住进地图的 footer 地盘（底部横跨3格） */
+}
+
+/* ================= 【第二层：主内容区内部的 Flexbox 横排卡片】 ================= */
+/* 对应照片第 51 行：包裹 3 张白卡片的 Flexbox 父盒子 */
+.fb-container {
+    width: 100%;   /* 宽度占满整个绿色主内容区 */
+    display: flex; /* ✨核心魔法：让里面的 3 张白卡片横向并排，且高度自动对齐！ */
+}
+
+/* 对应照片第 55 行：每一张白色文章卡片的样式 */
+.fb-item {
+    background-color: #e8f5e9; /* 卡片背景涂成淡淡的薄荷白 */
+    width: 33.3%;              /* 3张卡片平分宽度 */
+    margin: 10px;              /* 卡片与卡片外部四周推开 10px 间距 */
+    padding: 10px;             /* 卡片内部四周留出 10px 呼吸空间，字不贴边 */
+    border-radius: 10px;       /* 把卡片四个直角磨成 10px 的圆角 */
+}
+
+/* 对应照片第 61 行：卡片里面的风景图片样式 */
+img {
+    width: 100%;         /* 让图片宽度刚好撑满白色卡片，不会太大穿模出去 */
+    border-radius: 10px; /* 把图片的四个直角也磨成 10px 的圆角 */
+}

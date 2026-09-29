@@ -1,0 +1,41 @@
+/* 针对 h1 大标题，我们使用最粗的字体效果 */
+h1 {
+    /* 粘贴从 Google Fonts 复制过来的 CSS 类规则 */
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 900; /* 900 代表非常粗的字重 */
+    font-style: normal;
+
+    }
+
+/* 针对我们在 HTML 里起名为 m-plus-rounded-1c-medium 的段落  */
+/* 在 CSS 里，要在 class 名字前面加一个英文句号 "." 来表示选择它 */
+.m-plus-rounded-1c-medium {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    /*font-weight: 500; /* 500 代表中等粗细 (Medium) */
+    }
+
+.m-plus-rounded-1c-light {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 300; /* 500 代表中等粗细 (Medium) */
+    }
+
+.m-plus-rounded-1c-regular {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 400; /* 500 代表中等粗细 (Medium) */
+    }
+
+.m-plus-rounded-1c-bold {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 600; /* 500 代表中等粗细 (Medium) */
+    }
+
+.m-plus-rounded-1c-black {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 900; /* 500 代表中等粗细 (Medium) */
+    }
+
+.m-plus-rounded-1c-extrabold {
+    font-family: "M PLUS Rounded 1c", sans-serif;
+    font-weight: 750; /* 500 代表中等粗细 (Medium) */
+    }
+

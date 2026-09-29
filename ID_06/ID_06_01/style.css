@@ -1,0 +1,19 @@
+/* 消除浏览器给 body 默认添加的 8px 外边距，去掉四周白边 */
+body {
+    margin: 0px;
+}
+
+header {
+    background-color: red;
+    height: 100px;
+}
+
+main {
+    background-color: blue;
+    height: 100vh;
+}
+
+footer {
+    background-color: green;
+    height: 50px;
+}

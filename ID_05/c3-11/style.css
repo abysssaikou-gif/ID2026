@@ -1,0 +1,15 @@
+@charset "UTF-8";
+
+div {
+    background-color: #0bd; /* 加个背景色方便看清盒子范围 */
+    width: 500px;           /* 宽度设为 500像素 */
+    height: 300px;          /* 高度设为 300像素 */
+}
+
+div {
+    background-color: #0bd;
+    width: 500px;
+    width: auto;
+    width: 100%;
+    height: 300px;
+}

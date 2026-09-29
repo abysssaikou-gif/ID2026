@@ -1,0 +1,41 @@
+@charset "UTF-8";
+
+/* 第44页的小咒语：让页内跳转链接点击时平滑滚动 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 第43页：h1 标题样式 */
+h1 {
+    border-left: 10px solid gray;   /* 左边框：10px 实线 灰色 */
+    border-bottom: 1px solid gray;  /* 下边框：1px 实线 灰色 */
+    padding-left: 10px;             /* 左内边距：10px */
+    color: #333;                    /* 文字颜色：深灰 */
+}
+
+/* 第43页：所有 p 标签的共同样式 */
+p {
+    width: 30%;                     /* 宽度占父元素的 30% */
+    padding: 5px;                   /* 内边距 5px，防止文字贴着虚线框 */
+}
+
+/* 第43页：boy 类的专属样式（注意前面有个点 . ） */
+.boy {
+    color: blue;                    /* 蓝字 */
+    border: 1px dashed black;       /* 1px 黑色虚线边框 */
+}
+
+/* 第43页：girl 类的专属样式（注意前面有个点 . ） */
+.girl {
+    color: red;                     /* 红字 */
+    border: 1px dashed black;       /* 1px 黑色虚线边框 */
+    margin-left: 70%;               /* 左外边距推开 70%，让女孩对话框靠右！ */
+}
+
+/* 第43页：底部返回顶部 a 标签的样式 */
+a {
+    color: white;                   /* 白字 */
+    background-color: black;        /* 黑底 */
+    text-decoration: none;          /* 去掉默认下划线 */
+    padding: 10px;                  /* 内边距 10px，变成像按钮一样的黑块 */
+}

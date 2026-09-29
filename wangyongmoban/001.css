@@ -1,0 +1,530 @@
+/* ==========================================================================
+   1. 字符编码与全局基础设置（全站通用重置与基础排版｜第3章）
+   说明：设置 UTF-8 编码、网页默认字体、行高、文字颜色以及图片自适应防溢出
+========================================================================== */
+@charset "UTF-8";
+
+/* 设置根元素字体大小为 100%（即 1rem = 16px），便于全站使用 rem 相对单位 */
+html {
+    font-size: 100%;
+}
+
+/* 设置全站默认字体、行高与主文字颜色（【修改】#432 可改为你的主文字色） */
+body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", sans-serif;
+    line-height: 1.7;
+    color: #432;
+}
+
+/* 去除超链接默认的下划线 */
+a {
+    text-decoration: none;
+}
+
+/* 让所有图片最大宽度不超过父容器，防止大图撑破手机屏幕（必写！） */
+img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: bottom;
+}
+
+
+/* ==========================================================================
+   2. 通用复用工具类（全站随处可调用的“积木样式”｜第3～4章）
+   说明：控制页面最大宽度居中、英文字体、大中小标题样式、以及交互按钮
+========================================================================== */
+/* 【限宽居中容器】限制内容最大宽度为 1120px，并在大屏幕上自动左右居中，两侧留出安全内边距 */
+.wrapper {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+
+/* 【文字水平居中工具类】需要让文字或按钮居中时，给父容器加上此 class 即可 */
+.align-center {
+    text-align: center;
+}
+
+/* 【英文装饰字体类】配合 Google Fonts 使用，字重设为 normal 防止合成粗体变形 */
+.font-english {
+    font-family: 'Philosopher', sans-serif;
+    font-weight: normal;
+}
+
+/* 【页面超大主标题、区块大标题、区块中标题】默认先设置手机端字号 */
+.page-title,
+.heading-large,
+.heading-medium {
+    font-size: 3rem;
+    text-align: center;
+}
+
+.page-title {
+    margin-top: 2rem;
+    line-height: 1.4;
+}
+
+.heading-large {
+    margin-bottom: 1rem;
+}
+
+/* 【通用圆角交互按钮】带有 0.5 秒平滑过渡动画（【修改】#0bd 可改为你的品牌强调色） */
+.btn {
+    display: inline-block;
+    font-size: 1.5rem;
+    background-color: #0bd;
+    color: #fff;
+    border-radius: 8px;
+    padding: .75rem 1.5rem;
+    transition: .5s;
+}
+
+/* 鼠标悬停在按钮上时的变色效果 */
+.btn:hover {
+    background-color: #0090aa;
+}
+
+
+/* ==========================================================================
+   3. 网站头部与封面背景模块（Header & Cover｜第4～7章）
+   说明：.cover 定义公共背景属性，.cover-xxx 分别定义各个页面的专属背景图片
+========================================================================== */
+/* 封面公共属性：背景铺满且不重复 */
+.cover {
+    background-size: cover;
+    background-position: center bottom;
+    height: 200px;
+    margin-bottom: 4rem;
+}
+
+/* 【主页专属封面背景】（【修改】替换为你自己的主页小屏背景图路径） */
+.cover-home {
+    background-image: url(../images/cover-home-s.webp);
+    height: 800px;
+}
+
+/* 【新闻页专属封面背景】 */
+.cover-news {
+    background-image: url(../images/cover-news-s.webp);
+}
+
+/* 【菜单/作品页专属封面背景】 */
+.cover-menu {
+    background-image: url(../images/cover-menu-s.webp);
+}
+
+/* 【联系页专属封面背景】 */
+.cover-contact {
+    background-image: url(../images/cover-contact-s.webp);
+}
+
+/* 头部整体内边距设置 */
+.page-header {
+    padding-top: .5rem;
+}
+
+/* 网站左上角 Logo 尺寸控制 */
+.logo {
+    width: 210px;
+}
+
+/* 主导航栏：使用 Flexbox 实现菜单项横向居中排列 */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 1.5rem;
+    list-style: none;
+    margin-top: 1.5rem;
+}
+
+/* 导航栏链接颜色与悬停变色 */
+.main-nav a {
+    color: #432;
+}
+
+.main-nav a:hover {
+    color: #0bd;
+}
+
+
+/* ==========================================================================
+   4. 模块A：单栏居中介绍区块（About｜第4章）
+   说明：限制文字最大阅读宽度为 736px，保证最佳阅读体验
+========================================================================== */
+.about {
+    max-width: 736px;
+    padding: 0 1.5rem;
+    margin: 3rem auto 4rem;
+}
+
+.about p {
+    margin-bottom: 3rem;
+}
+
+
+/* ==========================================================================
+   5. 模块B：双栏布局模块（主文章 Post + 侧边栏 Sidebar｜第5章）
+   说明：包含新闻文章排版、圆形双色日期徽章、以及右侧分类目录菜单
+========================================================================== */
+/* 主文章底部留白 */
+.post {
+    margin-bottom: 3rem;
+}
+
+/* 文章标题与日期容器：手机端先使用 column 纵向排列 */
+.post-info {
+    position: relative;
+    padding-top: 1rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 文章主标题样式 */
+.post-title {
+    font-size: 2rem;
+    font-weight: normal;
+}
+
+/* 圆形/水滴形日期标签样式（通过 order: -1 在手机端排到标题上方） */
+.post-date {
+    font-size: 1.5rem;
+    background-color: #0bd;
+    color: #fff;
+    border-radius: 50%;
+    width: 80px;
+    height: 80px;
+    text-align: center;
+    line-height: 1;
+    padding-top: 12px;
+    margin-bottom: 1rem;
+    order: -1;
+}
+
+/* 日期中的年份小字号与下划线分隔 */
+.post-date span {
+    font-size: 1rem;
+    border-bottom: 1px rgba(255, 255, 255, .5) solid;
+    display: block;
+    width: 60%;
+    margin: 0 auto 4px;
+    padding-bottom: 2px;
+}
+
+/* 文章分类小字与缩略图间距 */
+.post-cat {
+    font-size: .875rem;
+}
+
+.post-thumbnail {
+    border-radius: 16px;
+    margin: 1.5rem 0;
+}
+
+.post p {
+    margin-bottom: 1.5rem;
+}
+
+/* 侧边栏菜单列表样式 */
+.sub-menu {
+    margin-bottom: 3rem;
+    list-style: none;
+    border-top: 1px #c9c2bc solid;
+}
+
+.sub-menu li {
+    border-bottom: 1px #c9c2bc solid;
+}
+
+.sub-menu a {
+    color: #432;
+    padding: 1rem;
+    display: block;
+}
+
+.sub-menu a:hover {
+    color: #0bd;
+}
+
+
+/* ==========================================================================
+   6. 模块C：平铺卡片网格模块（CSS Grid｜第6章）
+   说明：手机端默认 2 列平铺（1fr 1fr），卡片图片统一圆角与裁切比例
+========================================================================== */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 1.5rem;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.item img {
+    aspect-ratio: 1 / 1; /* 强制图片为 1:1 正方形（可改为 4/3 或 16/9） */
+    object-fit: cover;   /* 自动居中裁切图片，防止变形拉伸 */
+    border-radius: 16px;
+    margin-bottom: .5rem;
+}
+
+
+/* ==========================================================================
+   7. 模块D：通用表格与联系表单模块（Table & Form｜第2、4章）
+   说明：定义店铺信息两列表格，以及现代表单输入框样式
+========================================================================== */
+/* 通用两列信息表格 */
+.info {
+    width: 100%;
+    max-width: 544px;
+    margin: auto;
+    padding: 0 1.5rem;
+    border-spacing: 0;
+}
+
+.info th,
+.info td {
+    border-bottom: 1px solid #c9c2bc;
+}
+
+.info th {
+    text-align: left;
+    font-weight: normal;
+    padding: 1rem;
+    width: 30%;
+}
+
+.info td {
+    padding: 1rem 0;
+}
+
+/* 联系表单区块样式 */
+.contact-form {
+    max-width: 640px;
+    margin: 0 auto 4rem;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: .5rem;
+    font-weight: bold;
+}
+
+/* 文本输入框、下拉菜单、多行留言框统一边框与内边距 */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+    width: 100%;
+    background-color: #fff;
+    border: 1px solid #c9c2bc;
+    border-radius: 8px;
+    padding: .75rem 1rem;
+    font-size: 1rem;
+}
+
+textarea {
+    height: 10rem;
+}
+
+
+/* ==========================================================================
+   8. 模块E：外部媒体嵌入模块（Google 地图、邮件、YouTube/SNS｜第7章）
+   说明：控制 iframe 宽度自适应与黑白滤镜
+========================================================================== */
+.location {
+    margin-bottom: 3.5rem;
+}
+
+.location-info {
+    margin-bottom: 2rem;
+}
+
+.location-info .info {
+    padding: 0;
+}
+
+/* 让嵌入的 Google 地图宽度 100% 自适应，并使用 grayscale 将地图变为高级黑白风 */
+.location-map iframe {
+    width: 100%;
+    height: 400px;
+    filter: grayscale(1);
+}
+
+/* 邮件咨询引导区块 */
+.email {
+    max-width: 916px;
+    background-color: #faf7f0;
+    border-radius: 48px;
+    padding: 1.5rem 2.5rem 2.5rem;
+    margin: 0 auto 2rem;
+}
+
+.email p {
+    margin: 1rem 0 2rem;
+}
+
+/* 外部视频与 SNS 嵌入容器 */
+.sns-item {
+    margin-bottom: 2rem;
+}
+
+.sns-item .heading-medium {
+    margin-bottom: .5rem;
+}
+
+.sns-item iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+}
+
+
+/* ==========================================================================
+   9. 网站底部模块（Footer & Copyright｜第4章）
+   说明：包含底部背景图与最底部的深色版权栏
+========================================================================== */
+.page-footer {
+    background-image: url(../images/footer-s.webp);
+    background-size: cover;
+    background-position: center;
+    padding-top: 12rem;
+}
+
+.copyright {
+    background-color: #432;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 6rem;
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   10. 桌面端响应式媒体查询（Desktop Media Query｜第4～7章核心！）
+   说明：当屏幕宽度达到 800px 及以上（平板横屏、笔记本、台式机）时，
+         自动应用以下样式，将单栏升级为横向导航、双栏文章、3列网格！
+========================================================================== */
+@media (min-width: 800px) {
+    /* 【1. 放大桌面端标题字号】 */
+    .page-title {
+        font-size: 5rem;
+    }
+
+    .heading-large {
+        font-size: 4rem;
+    }
+
+    .post-title {
+        font-size: 2rem;
+    }
+
+    /* 【2. 头部导航栏：Logo 与菜单左右两端对齐】 */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 1.5rem;
+    }
+
+    .main-nav {
+        font-size: 2rem;
+    }
+
+    /* 【3. 切换为桌面端高清大图背景】 */
+    .cover {
+        height: 400px;
+        margin-bottom: 6rem;
+    }
+
+    .cover-home {
+        background-image: url(../images/cover-home-l.webp);
+        height: 100vh;
+    }
+
+    .cover-news {
+        background-image: url(../images/cover-news-l.webp);
+    }
+
+    .cover-menu {
+        background-image: url(../images/cover-menu-l.webp);
+    }
+
+    .cover-contact {
+        background-image: url(../images/cover-contact-l.webp);
+    }
+
+    /* 【4. 双栏新闻页：主文章（68%）与侧边栏（22%）左右并排】 */
+    .news-contents {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    .post {
+        width: 68%;
+        margin-bottom: 0;
+    }
+
+    .sidebar {
+        width: 22%;
+    }
+
+    /* 桌面端文章标题与圆形日期左右并排，并将日期恢复到右侧（order: 0） */
+    .post-info {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.5rem;
+    }
+
+    .post-date {
+        width: 100px;
+        height: 100px;
+        font-size: 1.875rem;
+        padding-top: 18px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+        order: 0;
+    }
+
+    /* 【5. 平铺卡片网格：从手机端 2 列升级为桌面端 3 列】 */
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem 2rem;
+    }
+
+    /* 【6. 联系页：店铺信息（32%）与 Google 地图（64%）左右并排】 */
+    .location {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .location-info {
+        width: 32%;
+        margin-bottom: 0;
+    }
+
+    .location-map {
+        width: 64%;
+    }
+
+    /* 【7. 外部视频/SNS 区域：左右双栏等宽并排】 */
+    .sns {
+        display: flex;
+        justify-content: space-between;
+        gap: 2rem;
+        margin-bottom: 4rem;
+    }
+
+    .sns-item {
+        flex: 1;
+        margin-bottom: 0;
+    }
+
+    /* 【8. 底部背景切换为桌面端高清大图】 */
+    .page-footer {
+        background-image: url(../images/footer-l.webp);
+    }
+}

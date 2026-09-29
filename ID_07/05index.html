@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- ✨关键一步：把拆出去的 style.css 样式表连接进来！ -->
+    <link rel="stylesheet" href="./05style.css">
+</head>
+<body>
+
+    <!-- ================= 【第一层：外层 CSS Grid 大网格容器】 ================= -->
+    <div class="container"> <!--容器-->
+
+        <!-- 1. 左上角：标题区 -->
+        <div class="item-title">タイトル</div>
+
+        <!-- 2. 右上角：广告区 -->
+        <div class="item-ad">広告</div>
+
+        <!-- 3. 左侧栏：导航区 -->
+        <div class="item-nav">ナビ</div>
+
+        <!-- 4. 中间核心：主内容区（亮绿色大盒子） -->
+        <div class="item-main">
+            メイン
+
+            <!-- ======= 【第二层：在主内容区肚子里，放一个 Flexbox 横排大箱子】 ======= -->
+            <div class="fb-container">
+
+                <!-- 第1张白色卡片 -->
+                <div class="fb-item">
+                    <img src="https://picsum.photos/id/10/300/200" alt="風景写真">
+                    <h3>記事1</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio blanditiis necessitatibus at. Similique praesentium nobis et excepturi rem at quasi!</p>
+                </div>
+
+                <!-- 第2张白色卡片 -->
+                <div class="fb-item">
+                    <img src="https://picsum.photos/id/10/300/200" alt="風景写真">
+                    <h3>記事2</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio blanditiis necessitatibus at. Similique praesentium nobis et excepturi rem at quasi!</p>
+                </div>
+
+                <!-- 第3张白色卡片 -->
+                <div class="fb-item">
+                    <img src="https://picsum.photos/id/10/300/200" alt="風景写真">
+                    <h3>記事3</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Odio blanditiis necessitatibus at. Similique praesentium nobis et excepturi rem at quasi!</p>
+                </div>
+
+            </div>
+            <!-- ======= 【第二层 Flexbox 结束】 ======= -->
+
+        </div>
+
+        <!-- 5. 右侧栏：侧边区 -->
+        <div class="item-side">サイド</div>
+
+        <!-- 6. 最底部：页脚区 -->
+        <div class="item-footer">フッター</div>
+
+    </div>
+    <!-- ================= 【第一层 Grid 大网格结束】 ================= -->
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* 针对所有网页主体内容 */
+body {font-family: sans-serif; }
+
+/* 针对大标题 h1 */
+/* 让文字居中对齐 */
+h1 {text-align: center;font-size: 32px;}
+/* 设置文字大小 */
+
+/* 针对副标题 h2 */
+/* 改变文字颜色 */
+h2 {color: #8800ff;}
+
+/* 针对正文 p */
+/*  正文一般设置为 14~18px */
+ /* font-weight 改变粗细，bold 表示加粗 */
+p {font-size: 16px;font-weight: bold;line-height: 2.0;}
+/* line-height 改变行高（行间距），2.0 表示两倍行距，让文字看起来不拥挤 */

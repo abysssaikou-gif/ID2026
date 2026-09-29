@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>练习3：CSS Grid 网格布局</title>
+    <style>
+        /* 【1. 外层网格大容器（コンテナ）：负责画方格图纸】 */
+        .grid-box {
+            display: grid;                      /* ✨核心魔法：开启二维网格模式 */
+            grid-template-columns: 3fr 1fr;     /* 画竖线分 2 列：左列占 3份宽，右列占 1份宽 */
+            grid-template-rows: 80px 250px 60px;/* 画横线分 3 行：第1行高80px，第2行高250px，第3行高60px */
+            gap: 10px;                          /* 格子与格子之间的缝隙为 10像素 */
+
+            /* ✨最神奇的一步：直接用引号画出 3行×2列 的名字地图！ */
+            grid-template-areas:
+                "top    top"
+                "left   right"
+                "bottom bottom";
+        }
+
+        /* 【2. 里面的 4 个子盒子（アイテム）：按名字对号入座住进上面的地图里】 */
+        .box1 {
+            grid-area: top;               /* 我住进地图里叫 top 的区域（第1行整排2格） */
+            background-color: lightcoral; /* 珊瑚红色 */
+        }
+        .box2 {
+            grid-area: left;              /* 我住进地图里叫 left 的区域（第2行左边大格） */
+            background-color: lightblue;  /* 浅蓝色 */
+        }
+        .box3 {
+            grid-area: right;             /* 我住进地图里叫 right 的区域（第2行右边小格） */
+            background-color: lightgreen; /* 浅绿色 */
+        }
+        .box4 {
+            grid-area: bottom;            /* 我住进地图里叫 bottom 的区域（第3行整排2格） */
+            background-color: gold;       /* 金黄色 */
+        }
+    </style>
+</head>
+<body>
+    <!-- 外层网格大容器（コンテナ） -->
+    <div class="grid-box">
+        <!-- 里面的 4 个子项目（アイテム） -->
+        <div class="box1">1. 顶部区域（top：横跨2格）</div>
+        <div class="box2">2. 主内容区（left：占左边 3fr 宽度）</div>
+        <div class="box3">3. 侧边栏区（right：占右边 1fr 宽度）</div>
+        <div class="box4">4. 底部页脚（bottom：横跨2格）</div>
+    </div>
+</body>
+</html>

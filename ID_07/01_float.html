@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>练习1：float布局的缺点</title>
+    <style>
+        /* 【上半层：CSS 化妆间】 */
+        .left-box {
+            background-color: lightblue; /* 浅蓝色背景 */
+            width: 60%;                  /* 宽度占屏幕的 60% */
+            float: left;                 /* 向左漂浮 */
+        }
+        .right-box {
+            background-color: lightgreen; /* 浅绿色背景 */
+            width: 40%;                   /* 宽度占屏幕的 40% */
+            float: left;                  /* 也向左漂浮（挨在蓝盒子右边） */
+        }
+        .bottom-box {
+            background-color: gold;       /* 金黄色背景 */
+            /* clear: both; */            /* ⚠️注意这行被注释关掉了！ */
+        }
+    </style>
+</head>
+<body>
+    <!-- 【下半层：HTML 舞台区，放了3个透明盒子 div】 -->
+    <div class="left-box">
+        <p>我是左边的盒子（宽60%）。</p>
+        <p>我的字比较多，所以我有很多行。</p>
+        <p>你看我的蓝色背景被撑得很高！</p>
+    </div>
+
+    <div class="right-box">
+        <p>我是右边的盒子（宽40%），我只有一行字，所以我很矮。</p>
+    </div>
+
+    <div class="bottom-box">
+        <p>我是最底下的金黄色页脚盒子！怎么我钻到绿色盒子下面去了？！</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,301 @@
+<!-- 【文档声明】声明这是一个标准的 HTML5 网页，固定写法无需修改 -->
+<!DOCTYPE html>
+<!-- 【根标签】设置网页语言：日文网站用 "ja"，中文网站用 "zh-CN"，英文用 "en" -->
+<html lang="ja">
+
+<head>
+    <!-- 【字符编码】防止网页文字出现乱码，必须放在 head 第一行 -->
+    <meta charset="utf-8">
+
+    <!-- 【网页标题】显示在浏览器标签页和搜索结果中的标题（【修改】改成你的网站/页面名称） -->
+    <title>网站名称 - 页面标题</title>
+
+    <!-- 【网页简介】用于搜索引擎（SEO）展示的页面摘要说明（【修改】改成网页介绍） -->
+    <meta name="description" content="这里填写网站的简短介绍文字，吸引用户点击。">
+
+    <!-- 【响应式视口设置】让网页根据手机、平板、电脑屏幕宽度自动适配，固定必写 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- 【OGP 社交分享设置（第7章）】当网页链接转发到 LINE / X / 微信等社交平台时显示的预览卡片信息 -->
+    <meta property="og:url" content="https://example.com/index.html">
+    <meta property="og:type" content="website"> <!-- 主页写 website，子页面写 article -->
+    <meta property="og:title" content="网站名称 - 页面标题">
+    <meta property="og:description" content="这里填写分享卡片上显示的简短介绍。">
+    <meta property="og:site_name" content="网站名称">
+    <meta property="og:image" content="https://example.com/images/ogp.webp"> <!-- 分享预览图（需使用完整绝对路径） -->
+
+    <!-- 【网站小图标 Favicon（第4章）】显示在浏览器标签页左上角的小图标（【修改】确认图片路径） -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- 【1. 引入 Reset CSS（第3章）】清除不同浏览器的默认边距差异，保持全平台显示一致 -->
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+
+    <!-- 【2. 引入 Google Fonts（第3章）】加载好看的英文字体或日文字体（【修改】可替换为你喜欢的 Google 字体链接） -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet">
+
+    <!-- 【3. 引入自定义 CSS 样式表（第3章）】自己编写的样式文件，必须放在最下面以确保优先级最高 -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- =================================================================
+         【模块 1：顶部封面与导航栏区域（全页面通用｜第4～7章）】
+         说明：通过切换 cover 后面的类名（如 cover-home / cover-news / cover-menu / cover-contact）
+               即可在不同页面切换不同的顶部背景图！
+    ================================================================== -->
+    <div class="cover cover-home">
+        <!-- 网站头部：包含左上角 Logo 和右上角导航菜单 -->
+        <header class="page-header wrapper">
+            <!-- 网站 Logo：点击可返回主页 index.html -->
+            <h1 class="align-center">
+                <a href="index.html">
+                    <img class="logo" src="images/logo.svg" alt="网站名称首页">
+                </a>
+            </h1>
+            <!-- 主导航菜单：无序列表结构，方便用 Flexbox 横向排列 -->
+            <nav>
+                <ul class="main-nav font-english">
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- 页面正中央的大标题（【修改】改成当前页面的主标题，如 About / News / Menu / Contact） -->
+        <h2 class="page-title font-english">We'll Make Your Day</h2>
+    </div>
+
+
+    <!-- =================================================================
+         【模块 2：单栏居中介绍区块（适用于主页 About 介绍｜第4章）】
+         说明：如果当前页面不需要单栏文字介绍，可直接删除此 <section> 块
+    ================================================================== -->
+    <section class="about">
+        <h3 class="heading-large font-english">About Us</h3>
+        <p>
+            这里填写品牌的详细介绍或网站的核心理念文字。单栏居中布局非常适合放简短精炼的宣传语，让用户的视线集中在文字内容本身，营造高级、大气的留白感。
+        </p>
+        <!-- 居中跳转按钮 -->
+        <div class="align-center">
+            <a class="btn" href="menu.html">查看详情菜单</a>
+        </div>
+    </section>
+
+
+    <!-- =================================================================
+         【模块 3：双栏布局区块（主文章区 + 侧边栏｜适用于新闻/博客页｜第5章）】
+         说明：手机端自动上下排列，电脑端自动变为“左主文章 + 右侧边栏”双栏并排。
+    ================================================================== -->
+    <main class="news-contents wrapper">
+        <!-- 左侧：主文章内容区 -->
+        <article class="post">
+            <!-- 文章头部：包含文章标题、圆形日期标签、文章分类 -->
+            <header>
+                <div class="post-info">
+                    <h2 class="post-title">这里填写新闻或博客文章的主标题</h2>
+                    <!-- 圆形日期块：使用 span 拆分年份和月日 -->
+                    <p class="post-date font-english"><span>2026</span>10/17</p>
+                </div>
+                <p class="post-cat">类别：店铺公告</p>
+            </header>
+            <!-- 文章配图 -->
+            <img class="post-thumbnail" src="images/news-eyecatch.webp" alt="文章配图说明">
+            <!-- 文章正文段落 -->
+            <p>
+                这里填写文章的第一段正文内容。在双栏布局中，左侧 `<article>` 标签专门用来包裹独立且完整的正文内容。
+            </p>
+            <p>
+                这里填写文章的第二段正文内容。只需复制 `<p>` 标签即可无限增加段落。
+            </p>
+        </article>
+
+        <!-- 右侧：侧边栏区域 -->
+        <aside class="sidebar">
+            <!-- 侧边栏模块 1：分类目录列表 -->
+            <h3 class="heading-medium font-english">Category</h3>
+            <ul class="sub-menu">
+                <li><a href="#">店铺介绍</a></li>
+                <li><a href="#">限定菜单</a></li>
+                <li><a href="#">近期活动</a></li>
+                <li><a href="#">与我联系</a></li>
+            </ul>
+
+            <!-- 侧边栏模块 2：文字简介说明 -->
+            <h3 class="heading-medium font-english">About This Site</h3>
+            <p>
+                这里填写侧边栏的补充说明文字，例如店铺理念、作者简介或公告信息。
+            </p>
+        </aside>
+    </main>
+
+
+    <!-- =================================================================
+         【模块 4：平铺卡片网格布局（Tile Grid｜适用于商品菜单/作品集页｜第6章）】
+         说明：手机端自动双列（或单列），电脑端自动变为 3 列整齐平铺。
+               想要增加商品或作品卡片，只需复制内部的 <div class="item"> 块即可！
+    ================================================================== -->
+    <main class="wrapper grid">
+        <!-- 卡片 1 -->
+        <div class="item">
+            <img src="images/item1.webp" alt="商品或作品1名称">
+            <p>商品或作品说明文字 1</p>
+        </div>
+        <!-- 卡片 2 -->
+        <div class="item">
+            <img src="images/item2.webp" alt="商品或作品2名称">
+            <p>商品或作品说明文字 2</p>
+        </div>
+        <!-- 卡片 3 -->
+        <div class="item">
+            <img src="images/item3.webp" alt="商品或作品3名称">
+            <p>商品或作品说明文字 3</p>
+        </div>
+        <!-- 卡片 4 -->
+        <div class="item">
+            <img src="images/item4.webp" alt="商品或作品4名称">
+            <p>商品或作品说明文字 4</p>
+        </div>
+        <!-- 卡片 5 -->
+        <div class="item">
+            <img src="images/item5.webp" alt="商品或作品5名称">
+            <p>商品或作品说明文字 5</p>
+        </div>
+        <!-- 卡片 6 -->
+        <div class="item">
+            <img src="images/item6.webp" alt="商品或作品6名称">
+            <p>商品或作品说明文字 6</p>
+        </div>
+    </main>
+
+
+    <!-- =================================================================
+         【模块 5：联系表单区块（Form｜适用于预约/留言咨询页｜第2章）】
+         说明：包含单行文本输入、邮箱输入、单选按钮、下拉菜单、多行留言框及提交按钮
+    ================================================================== -->
+    <section class="contact-form wrapper">
+        <h3 class="heading-large font-english">Contact Form</h3>
+        <form action="#" method="post">
+            <!-- 姓名输入框 -->
+            <div class="form-group">
+                <label for="name">您的姓名</label>
+                <input type="text" id="name" name="your-name" placeholder="请输入您的姓名">
+            </div>
+            <!-- 邮箱输入框 -->
+            <div class="form-group">
+                <label for="email">电子邮箱</label>
+                <input type="email" id="email" name="your-email" placeholder="example@mail.com">
+            </div>
+            <!-- 下拉选择框 -->
+            <div class="form-group">
+                <label for="category">咨询类别</label>
+                <select id="category" name="your-category">
+                    <option value="reserve">关于预约</option>
+                    <option value="menu">关于菜单/商品</option>
+                    <option value="other">其他咨询</option>
+                </select>
+            </div>
+            <!-- 多行文本留言框 -->
+            <div class="form-group">
+                <label for="message">留言内容</label>
+                <textarea id="message" name="your-message" placeholder="请输入您的具体咨询内容"></textarea>
+            </div>
+            <!-- 提交按钮 -->
+            <div class="align-center">
+                <input type="submit" class="btn" value="发送信息">
+            </div>
+        </form>
+    </section>
+
+
+    <!-- =================================================================
+         【模块 6：外部媒体嵌入区块（Google 地图 + 视频/社交插件｜第7章）】
+         说明：包含店铺地址表格 + Google Maps 嵌入，以及多栏社交/视频插件嵌入
+    ================================================================== -->
+    <!-- 6-1：店铺地址信息 + Google 地图 -->
+    <section class="location wrapper">
+        <div class="location-info">
+            <h3 class="heading-medium font-english">Information</h3>
+            <!-- 通用两列表格组件 -->
+            <table class="info">
+                <tr>
+                    <th>地址</th>
+                    <td>东京都港区六本木 0-0 ○○大厦</td>
+                </tr>
+                <tr>
+                    <th>电话</th>
+                    <td>03-1111-XXXX</td>
+                </tr>
+                <tr>
+                    <th>营业时间</th>
+                    <td>10:00〜20:00</td>
+                </tr>
+                <tr>
+                    <th>店休日</th>
+                    <td>星期三</td>
+                </tr>
+            </table>
+        </div>
+        <!-- Google 地图嵌入容器（【修改】将 iframe 替换为从 Google 地图“分享->嵌入地图”复制的代码） -->
+        <div class="location-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.4466958110115!2d139.7346685152582!3d35.66600153841542!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b835942e165%3A0xb4897f1f4264c771!2z5YWt5pys5pyo6aeF!5e0!3m2!1sja!2sjp!4v1680000000000!5m2!1sja!2sjp" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+    </section>
+
+    <!-- 6-2：点击直接发送邮件区块 -->
+    <section class="email">
+        <h3 class="heading-medium font-english">Contact</h3>
+        <p>如需媒体采访或商务合作，请点击下方按钮通过邮件与我们联系。</p>
+        <div class="align-center">
+            <!-- mailto: 后面填写接收邮件的邮箱地址 -->
+            <a class="btn" href="mailto:info@example.com">发送邮件咨询</a>
+        </div>
+    </section>
+
+    <!-- 6-3：多列外部视频/社交组件嵌入（如 YouTube 视频、Facebook/X 插件） -->
+    <section class="sns wrapper">
+        <div class="sns-item">
+            <h3 class="heading-medium font-english">YouTube</h3>
+            <!-- 这里粘贴从 YouTube “分享 -> 嵌入” 复制过来的 iframe 代码 -->
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/视频ID" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <div class="sns-item">
+            <h3 class="heading-medium font-english">SNS / X</h3>
+            <p>这里可以粘贴社交媒体的嵌入代码或最新动态内容。</p>
+        </div>
+    </section>
+
+
+    <!-- =================================================================
+         【模块 7：网站底部区域（全页面通用｜第4章）】
+         说明：包含底部信息表格和最底部的版权声明栏
+    ================================================================== -->
+    <footer class="page-footer">
+        <h3 class="heading-large font-english">Information</h3>
+        <table class="info">
+            <tr>
+                <th>地址</th>
+                <td>东京都港区六本木 0-0 ○○大厦</td>
+            </tr>
+            <tr>
+                <th>电话</th>
+                <td>03-1111-XXXX</td>
+            </tr>
+            <tr>
+                <th>营业时间</th>
+                <td>10:00〜20:00</td>
+            </tr>
+            <tr>
+                <th>店休日</th>
+                <td>星期三</td>
+            </tr>
+        </table>
+        <!-- 版权声明栏 -->
+        <div class="copyright">
+            <small>&copy; 2026 你的网站或品牌名称</small>
+        </div>
+    </footer>
+</body>
+</html>

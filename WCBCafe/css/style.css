@@ -1,0 +1,370 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   1. 全局基础设置（对应书本 P.184 - P.185 & 课件 P.20）
+   框架说明：设置网页根字号、哥特体无衬线字体、文字主色（深咖啡色 #432）与图片防溢出
+========================================================================== */
+html {
+    /* 保持浏览器默认的 16px 基准字号，方便后续使用 rem 相对单位计算大小 */
+    font-size: 100%;
+}
+
+body {
+    /* 【课件 P.20】指定 Mac 与 Windows 通用的清晰哥特体（无衬线体） */
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", sans-serif;
+    /* 设置舒适的正文行高为字号的 1.7 倍 */
+    line-height: 1.7;
+    /* 设置全站文字主色调为温和的深咖啡色（#432 是 #443322 的简写） */
+    color: #432;
+}
+
+a {
+    /* 去除超链接默认的底部下划线 */
+    text-decoration: none;
+}
+
+img {
+    /* 【响应式核心！】限制所有图片最大宽度不超过父容器的 100%，防止大图撑破手机屏幕 */
+    max-width: 100%;
+}
+
+
+/* ==========================================================================
+   2. 全站通用布局与排版工具类（对应书本 P.186 - P.199, P.211, P.238）
+   框架说明：把经常复用的居中、限宽、标题字号、圆角按钮抽离成独立 class，随处调用
+========================================================================== */
+/* 【P.211】限宽居中容器：在大屏幕上最宽不超过 1120px，margin: auto 实现左右自动居中，
+   padding: 0 1.5rem 保证手机窄屏下内容不会死贴屏幕左右边缘 */
+.wrapper {
+    max-width: 1120px;
+    margin: auto;
+    padding: 0 1.5rem;
+}
+
+/* 【P.186】水平居中工具类 */
+.align-center {
+    text-align: center;
+}
+
+/* 【P.188】英文艺术字体类：调用 Google Fonts 的 Philosopher 字体，字重设为 normal 防止拉粗变形 */
+.font-english {
+    font-family: 'Philosopher', sans-serif;
+    font-weight: normal;
+}
+
+/* 【P.189, P.194, P.238】群组选择器：用逗号隔开，统一设置大中小标题的手机端字号与居中对齐 */
+.page-title,
+.heading-large,
+.heading-medium {
+    font-size: 3rem;
+    text-align: center;
+}
+
+.page-title {
+    margin-top: 2rem;
+    line-height: 1.4;
+}
+
+.heading-large {
+    margin-bottom: 1rem;
+}
+
+/* 【P.195 - P.197】圆角交互按钮：inline-block 让 a 标签既能通过 text-align 居中，又能撑开内边距 padding */
+.btn {
+    display: inline-block;
+    font-size: 1.5rem;
+    background-color: #0bd;
+    color: #fff;
+    border-radius: 8px;
+    padding: .75rem 1.5rem;
+    /* 【P.197 核心动画】设置 0.5 秒过渡时间，让鼠标悬停变色丝滑渐变，不再“啪”地生硬切换 */
+    transition: .5s;
+}
+
+/* 【P.196】鼠标悬停在按钮上时，背景变为深青色 */
+.btn:hover {
+    background-color: #0090aa;
+    /* 【选做 4-12｜P.218-P.220】如果想体验按钮缩放/旋转/位移，可取消下一行的注释： */
+    /* scale: 1.2; */
+}
+
+
+/* ==========================================================================
+   3. 网站头部与导航栏样式（对应书本 P.186 - P.191）
+========================================================================== */
+.page-header {
+    padding-top: .5rem;
+}
+
+.logo {
+    width: 210px;
+}
+
+/* 【P.187】主导航菜单：使用 Flexbox 让原本竖排的 li 列表横向居中排列，gap 控制间距 */
+.main-nav {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    font-size: 1.5rem;
+    list-style: none;
+}
+
+.main-nav a {
+    color: #432;
+}
+
+.main-nav a:hover {
+    color: #0bd;
+}
+
+
+/* ==========================================================================
+   4. 首屏与子页面封面背景图（对应书本 P.190, P.229）
+   原理提醒：因为 style.css 在 css 文件夹内，所以必须用 ../ 退回上一级才能进入 images 文件夹！
+========================================================================== */
+/* 【P.190】主页封面背景设置 */
+.cover {
+    background-size: cover;
+    background-position: center bottom;
+    height: 800px;
+}
+
+.cover-home {
+    background-image: url(../images/cover-home-s.webp);
+}
+
+/* 【P.229】子页面（如新闻页）通用封面设置：高度比主页略矮，底部留出 4rem 外边距 */
+.sub-cover {
+    background-size: cover;
+    background-position: center bottom;
+    height: 528px;
+    margin-bottom: 4rem;
+}
+
+.cover-news {
+    background-image: url(../images/cover-news-s.webp);
+}
+
+
+/* ==========================================================================
+   5. Chapter 4 主页专属：About 介绍区（对应书本 P.193）
+========================================================================== */
+.about {
+    max-width: 736px;
+    padding: 0 1.5rem;
+    margin: 3rem auto 4rem;
+}
+
+.about p {
+    margin-bottom: 3rem;
+}
+
+
+/* ==========================================================================
+   6. Chapter 5 新闻页专属：主文章区与侧边栏（对应书本 P.232 - P.239）
+========================================================================== */
+/* 【P.232】主文章底部外边距（手机端上下堆叠时，与下方侧边栏拉开距离） */
+.post {
+    margin-bottom: 3rem;
+}
+
+.post-title {
+    font-weight: normal;
+    margin-bottom: 1.25rem;
+}
+
+/* 【P.233】分类标签与日期容器：开启 Flexbox 横向排列 */
+.post-info {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+/* 【P.233 - P.234】文章分类小标签：同样开启 Flexbox 让多个分类横向并排 */
+.post-cat {
+    display: flex;
+    gap: .5rem;
+    list-style: none;
+}
+
+.post-cat a {
+    color: #432;
+    background-color: #faf7f0;
+    border-radius: 8px;
+    font-size: .875rem;
+    padding: .5rem .75rem;
+}
+
+.post-cat a:hover {
+    background-color: #c9c2bc;
+}
+
+.post-date {
+    font-size: .875rem;
+}
+
+/* 【P.236】文章缩略图：添加 16px 圆角，营造柔和亲切的视觉印象 */
+.post-thumbnail {
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+}
+
+/* 【P.236】文章正文段落：line-height: 2 加宽行距，提升长文阅读体验 */
+.post p {
+    margin-bottom: 1.5rem;
+    line-height: 2;
+}
+
+/* 【P.239】侧边栏菜单列表 */
+.side-menu {
+    list-style: none;
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.side-menu li {
+    border-bottom: 1px solid #c9c2bc;
+}
+
+/* 【P.239 极重要技巧！】将 a 标签设为 display: block 块级元素，让整行空白区域都能点击！ */
+.side-menu a {
+    color: #432;
+    display: block;
+    padding: 1rem;
+}
+
+.side-menu a:hover {
+    color: #0bd;
+}
+
+
+/* ==========================================================================
+   7. 全站通用底部：页脚信息表格与版权栏（对应书本 P.202 - P.205）
+========================================================================== */
+.page-footer {
+    background-image: url(../images/footer-s.webp);
+    background-size: cover;
+    background-position: center;
+    padding-top: 12rem;
+}
+
+/* 【P.202】店铺信息表格：border-spacing: 0 消除单元格之间的默认空隙 */
+.info {
+    width: 100%;
+    max-width: 544px;
+    margin: auto;
+    padding: 0 1.5rem;
+    border-spacing: 0;
+}
+
+.info th,
+.info td {
+    border-bottom: 1px solid #c9c2bc;
+}
+
+.info th {
+    text-align: left;
+    font-weight: normal;
+    padding: 1rem;
+}
+
+.info td {
+    padding: 1rem 0;
+}
+
+/* 【P.205】最底部深咖啡色版权栏 */
+.copyright {
+    background-color: #432;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 6rem;
+    color: #fff;
+}
+
+
+/* ==========================================================================
+   8. 桌面端响应式媒体查询（Desktop Media Query｜对应书本 P.208 - P.214, P.240 - P.247）
+   核心原理：遵循 Mobile First（移动端优先）原则，当浏览器窗口宽度 >= 800px（如你的 Mac 屏幕）时，
+             自动触发大括号内的样式，覆盖上方的手机端设置！
+========================================================================== */
+@media (min-width: 800px) {
+    /* 【P.209, P.240】在大屏幕上放大各级标题字号 */
+    .page-title {
+        font-size: 5rem;
+    }
+
+    .heading-large {
+        font-size: 4rem;
+    }
+
+    .post-title {
+        font-size: 2rem;
+    }
+
+    /* 【P.210】头部导航栏：在电脑端开启 Flexbox，让左侧 Logo 与右侧菜单两端对齐（space-between） */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 1.5rem;
+    }
+
+    .main-nav {
+        font-size: 2rem;
+    }
+
+    /* 【P.241】子页面封面高度调整 */
+    .sub-cover {
+        height: 400px;
+        margin-bottom: 6rem;
+    }
+
+    /* 【P.213】主页封面：切换为电脑端高清大图 cover-home-l.webp */
+    .cover-home {
+        background-image: url(../images/cover-home-l.webp);
+    }
+
+    .about {
+        margin: 4rem auto 0;
+    }
+
+    /* 【P.242】新闻页封面：切换为电脑端高清大图 cover-news-l.webp */
+    .cover-news {
+        background-image: url(../images/cover-news-l.webp);
+    }
+
+    /* 【P.243 核心双栏魔法！】给 main 容器开启 Flexbox，让主文章、侧边栏（及广告）横向并排且两端对齐 */
+    .news-contents {
+        display: flex;
+        justify-content: space-between;
+    }
+
+    /* 【P.244 & P.246】宽度分配：
+       如果只做 5-6 双栏，.post 宽度可设为 68% 或 70%；
+       如果包含 5-7 选做的第3栏广告 .ad，则将 .post 缩窄为 60% 以腾出空间 */
+    .post {
+        width: 60%;
+        /* 【选做 5-7｜P.247】使用 order: 2 让主文章在视觉上排在中间第 2 位 */
+        order: 2;
+    }
+
+    .sidebar {
+        width: 22%;
+        /* 【选做 5-7｜P.247】使用 order: 3 让侧边栏排在最右侧第 3 位 */
+        order: 3;
+    }
+
+    /* 【选做 5-7｜P.247】使用 order: 1 让 HTML 中写在最后的广告图，在电脑端视觉上排在最左侧第 1 位！ */
+    .ad {
+        order: 1;
+    }
+
+    .sidebar .heading-medium {
+        line-height: 1;
+        margin-bottom: 1rem;
+    }
+
+    /* 【P.213】页脚背景：切换为电脑端高清大图 footer-l.webp */
+    .page-footer {
+        background-image: url(../images/footer-l.webp);
+    }
+}

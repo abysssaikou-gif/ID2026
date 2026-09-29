@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>02 页面</title>
+</head>
+<body>
+    <h1>当前位置：02.html</h1>
+
+    <h2>【页面互相跳转测试】</h2>
+
+    <!-- 
+      作用：返回上一级的 01.html。
+      原因：../ 退出当前的 02 文件夹，回到 01 层级，在这个层级里就能直接看见 01.html 了。
+    -->
+    <a href="../01.html">01.html (上)</a>
+    <br>
+
+    <!-- 
+      作用：去往下一级的 03.html。
+      原因：./ 在当前层级寻找 03 文件夹，进入后找到 03.html。
+    -->
+    <a href="./03/03.html">03.html (下)</a>
+
+    <h2>【图片显示】</h2>
+    <!-- 找自己同级 img 里的图片 -->
+    <img src="../img/keshi3-1.jpeg" alt="02文件夹里的图片" width="400">
+</body>
+</html>

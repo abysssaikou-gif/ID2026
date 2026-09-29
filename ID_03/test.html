@@ -1,0 +1,56 @@
+<!DOCTYPE html>   <!--声明文档类型，告诉浏览器这是一个HTML5文档，必须放在第一行-->
+
+<html lang="ja">   <!--表示网页语言是日语，有助于搜索引擎和屏幕阅读器识别-->
+
+<head>   <!--网页的后台信息，不会直接显示在网页上-->
+    
+    <meta charset="UTF-8">   <!--设置字符编码为XXX，确保日文和中文在网页上正常显示，不会乱码-->
+    <title>大学の構造と学科紹介</title>   <!--设置的网页标题-->
+    <meta name="description" content="大学の構造と学科紹介"   <！--网页搜索的下方描述-->
+</head>
+
+<body>
+
+    <h1>联系我们 (练习用表单)</h1>
+    
+    <!-- form 外壳开始，暂时随便写个 action 地址 -->
+    <form action="#" method="post">
+        
+        <!-- 1. 单行文本与 email 自动验证 input我要放一个输入框 type这个是什么类型的输入框-->
+        <p>您的姓名：<br>
+           <input type="text" name="username" placeholder="例：山田 太郎">
+        </p>
+        <p>您的邮箱 (必填)：<br>
+           <input type="email" name="useremail" placeholder="例：test@example.com">
+        </p>
+
+        <!-- 2. 单选按钮 (注意 name 必须一样)  valu这个数值现在是什么值-->
+        <p>您的身份：<br>
+           <input type="radio" name="job" value="学生" checked> 学生
+           <input type="radio" name="job" value="上班族"> 上班族
+           <input type="radio" name="job" value="其他"> 其他
+        </p>
+                    
+        <!-- 3. 下拉菜单 select选择框本身 option选择框里的数值-->
+        <p>您想咨询的服务：<br>
+            <select name="service_type">
+                <option value="网页设计">网页设计</option>
+                <option value="Logo制作">Logo制作</option>
+                <option value="其他咨询" selected>其他咨询 (默认)</option>
+            </select>
+        </p>
+
+        <!-- 4. 多行文本 (注意 placeholder 属性的应用) -->
+        <p>具体留言内容：<br>
+            <!-- textarea 可以通过 cols 和 rows 属性控制宽高 -->
+            <textarea name="message" cols="40" rows="5" placeholder="请详细描述您的需求..."></textarea>
+        </p>
+
+        <!-- 5. 提交按钮 -->
+        <p>
+            <input type="submit" value="确认并发送">
+        </p>
+
+    </form>
+</body>
+</html>

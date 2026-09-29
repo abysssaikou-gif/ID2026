@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>练习4：Media Query 屏幕宽度变色实验</title>
+    <style>
+        /* 给 div 盒子设置占半个屏幕高（50vh），字设成白色大字方便看清 */
+        div {
+            height: 50vh;
+            color: white;
+            font-size: 24px;
+            padding: 20px;
+        }
+
+        /* 规则1：当屏幕宽度 < 800像素（窄屏/手机）时，div 背景变成绿色(green) */
+        @media screen and (width < 800px) {
+            div {
+                background-color: green;
+            }
+        }
+
+        /* 规则2：当屏幕宽度在 800像素 到 1000像素 之间（中屏/平板）时，div 背景变成红色(red) */
+        @media screen and (800px <= width <= 1000px) {
+            div {
+                background-color: red;
+            }
+        }
+
+        /* 规则3：当屏幕宽度 > 1000像素（宽屏/电脑）时，div 背景变成蓝色(blue) */
+        @media screen and (1000px < width) {
+            div {
+                background-color: blue;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <p>Hello！请用鼠标按住浏览器窗口的右边边缘，往左拉窄、再往右拉宽试试看！</p>
+        <p>小于800px是绿色，800~1000px是红色，大于1000px是蓝色！</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="utf-8">
+    <!-- 【P.227】修改网页标题，标明当前是 NEWS 新闻页 -->
+    <title>WCB Cafe - NEWS</title>
+    <meta name="description" content="ブレンドコーヒーとヘルシーなオーガニックフードを提供するカフェ">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- 网站小图标 Favicon -->
+    <link rel="icon" type="image/png" href="images/favicon.png">
+
+    <!-- 1. 引入重置样式表 ress.min.css -->
+    <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
+
+    <!-- 2. 引入 Google Fonts (Philosopher) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet">
+
+    <!-- 3. 引入全站共用样式表 style.css -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <!-- =================================================================
+         【子页面顶部封面区块｜对应书本 P.228 - P.229】
+         框架说明：将主页的 .cover .cover-home 替换为 .sub-cover .cover-news，
+                   从而换成新闻页专属的窄高度背景图
+    ================================================================== -->
+    <div class="sub-cover cover-news">
+        <header class="page-header wrapper">
+            <h1 class="align-center">
+                <a href="index.html"><img class="logo" src="images/logo.svg" alt="WCBカフェ ホーム"></a>
+            </h1>
+            <nav>
+                <ul class="main-nav font-english">
+                    <li><a href="news.html">News</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+        <!-- 子页面主标题改为 News -->
+        <h2 class="page-title font-english">News</h2>
+    </div>
+
+    <!-- =================================================================
+         【双栏主体内容容器｜对应书本 P.230 - P.247】
+         框架说明：<main class="wrapper news-contents"> 是双栏（或三栏）的弹性父容器！
+                   手机端内部子元素上下排列；电脑端通过 display: flex 自动左右并排。
+    ================================================================== -->
+    <main class="wrapper news-contents">
+        <!-- 左侧第 1 栏：核心新闻文章区（<article> 表示独立完整的文章内容） -->
+        <article class="post">
+            <header>
+                <!-- 文章标题 -->
+                <h2 class="post-title">新メニューの試食イベントを開催します</h2>
+                <!-- 文章分类与发布日期容器：使用 Flexbox 实现横向并排 -->
+                <div class="post-info">
+                    <ul class="post-cat">
+                        <li><a href="#">お店の紹介</a></li>
+                        <li><a href="#">イベント</a></li>
+                    </ul>
+                    <!-- <time> 标签配合 datetime 属性，帮助搜索引擎抓取准确的发布日期 -->
+                    <time class="post-date" datetime="2024-09-28">2024年9月28日</time>
+                </div>
+            </header>
+
+            <!-- 文章配图：.post-thumbnail 用于添加圆角与底部边距 -->
+            <img class="post-thumbnail" src="images/outside.webp" alt="店内の様子">
+
+            <!-- 文章正文段落 -->
+            <p>
+                これまでにない美味しいフードやドリンクを提供するため、チーム一丸となって新メニューの開発に取り組んできました。
+                皆様に喜んでいただけるよう、自信を持ってご紹介できるメニューとなっております。
+            </p>
+            <p>
+                当日は、新しいメニューの一部を試食していただけます。
+                新鮮な食材を使った料理や、自慢の特製ドリンクをご用意しておりますので、ぜひお越しください。
+                また、試食会に参加していただいた方には、アンケートにご協力いただくようお願いする予定です。
+                皆様の貴重なご意見をいただき、より良いメニュー作りに生かしていきたいと思います。
+            </p>
+            <p>
+                日時：10月30日（土）11:00〜16:00<br>
+                場所：カフェ内イベントスペース
+            </p>
+            <p>
+                定員に達し次第、受付を終了させていただきますので、お早めにお申し込みください。
+                スタッフ一同、皆様のお越しを心よりお待ちしております！
+            </p>
+        </article>
+
+        <!-- 右侧第 2 栏：侧边栏补充信息区（<aside> 表示正文以外的辅助菜单或简介） -->
+        <aside class="sidebar">
+            <h3 class="heading-medium font-english">Category</h3>
+            <ul class="side-menu">
+                <li><a href="#">お店の紹介</a></li>
+                <li><a href="#">期間限定メニュー</a></li>
+                <li><a href="#">イベント</a></li>
+                <li><a href="#">お客様との会話</a></li>
+            </ul>
+
+            <h3 class="heading-medium font-english">Archives</h3>
+            <ul class="side-menu">
+                <li><a href="#">2024年</a></li>
+                <li><a href="#">2023年</a></li>
+                <li><a href="#">2022年</a></li>
+                <li><a href="#">2021年</a></li>
+            </ul>
+        </aside>
+
+        <!-- 【选做 5-7｜对应书本 P.245】第 3 栏：新菜单宣传横幅广告
+             说明：如果不想做 5-7 选做部分，可以直接删掉下面这个 <aside class="ad"> 块 -->
+        <aside class="ad">
+            <img src="images/banner.jpg" alt="新メニュー登場">
+        </aside>
+    </main>
+
+    <!-- 网站通用底部页脚（与 index.html 完全一致） -->
+    <footer class="page-footer">
+        <h3 class="heading-large font-english">Information</h3>
+        <table class="info">
+            <tr>
+                <th>住所</th>
+                <td>東京都港区六本木 0-0 ◯◯◯</td>
+            </tr>
+            <tr>
+                <th>電話</th>
+                <td>03-1111-XXXX</td>
+            </tr>
+            <tr>
+                <th>営業時間</th>
+                <td>10:00〜20:00</td>
+            </tr>
+            <tr>
+                <th>店休日</th>
+                <td>水曜</td>
+            </tr>
+        </table>
+        <div class="copyright">
+            <small>&copy; 2010 WCB Cafe</small>
+        </div>
+    </footer>
+</body>
+</html>
