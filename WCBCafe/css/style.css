@@ -1,58 +1,65 @@
+/* ==========================================================================
+   【编码声明｜第3、4章】
+   说明：必须写在整个 CSS 文件的第 1 行！告诉浏览器按 UTF-8 解析，防止中文注释或日文字体名乱码。
+========================================================================== */
 @charset "UTF-8";
 
+
 /* ==========================================================================
-   1. 全局基础设置（对应书本 P.184 - P.185 & 课件 P.20）
-   框架说明：设置网页根字号、哥特体无衬线字体、文字主色（深咖啡色 #432）与图片防溢出
+   第 1 节：全局基础设置（第4章 P.184 - P.185）
+   框架说明：设定全站的字号基准、字体、默认文字色与图片防撑破规则。
 ========================================================================== */
 html {
-    /* 保持浏览器默认的 16px 基准字号，方便后续使用 rem 相对单位计算大小 */
+    /* 100% 尊重用户浏览器默认字号（通常为 16px），后续用 rem 就能自动等比例缩放 */
     font-size: 100%;
 }
 
 body {
-    /* 【课件 P.20】指定 Mac 与 Windows 通用的清晰哥特体（无衬线体） */
+    /* 指定 Mac 与 Windows 通用的哥特体（无衬线字体），sans-serif 为兜底字体 */
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "BIZ UDPGothic", sans-serif;
-    /* 设置舒适的正文行高为字号的 1.7 倍 */
+    /* 行高设为字号的 1.7 倍（推荐 1.5~1.9 之间），无须写单位，阅读最舒适 */
     line-height: 1.7;
-    /* 设置全站文字主色调为温和的深咖啡色（#432 是 #443322 的简写） */
+    /* 全站主文字颜色：温和的深咖啡色（#432 是 #443322 的 3 位简写） */
     color: #432;
 }
 
 a {
-    /* 去除超链接默认的底部下划线 */
+    /* 去除超链接浏览器默认的丑陋下划线 */
     text-decoration: none;
 }
 
 img {
-    /* 【响应式核心！】限制所有图片最大宽度不超过父容器的 100%，防止大图撑破手机屏幕 */
+    /* 【响应式铁律！】所有图片最宽不能超过它外层盒子的 100%，防止大图把手机屏幕撑爆 */
     max-width: 100%;
 }
 
 
 /* ==========================================================================
-   2. 全站通用布局与排版工具类（对应书本 P.186 - P.199, P.211, P.238）
-   框架说明：把经常复用的居中、限宽、标题字号、圆角按钮抽离成独立 class，随处调用
+   第 2 节：全站通用工具类（第4～5章 P.186 - P.199, P.211, P.238）
+   框架说明：把 4 个页面都会反复用到的“限宽居中、英文字体、标题、按钮”做成通用积木，
+             哪个 HTML 标签需要，直接加对应的 class 就能生效。
 ========================================================================== */
-/* 【P.211】限宽居中容器：在大屏幕上最宽不超过 1120px，margin: auto 实现左右自动居中，
-   padding: 0 1.5rem 保证手机窄屏下内容不会死贴屏幕左右边缘 */
+/* 【限宽居中容器】电脑屏幕再宽，内容区最宽只占 1120px；margin: auto 自动左右居中；
+   padding: 0 1.5rem 保证在手机窄屏上，文字和边缘之间保留安全呼吸空间 */
 .wrapper {
     max-width: 1120px;
     margin: auto;
     padding: 0 1.5rem;
 }
 
-/* 【P.186】水平居中工具类 */
+/* 【水平居中工具类】给父盒子加上它，里面的文字、Logo 图片或行内块级按钮就会居中 */
 .align-center {
     text-align: center;
 }
 
-/* 【P.188】英文艺术字体类：调用 Google Fonts 的 Philosopher 字体，字重设为 normal 防止拉粗变形 */
+/* 【英文艺术字体类】调用 HTML 中引入的 Google Fonts 字体 Philosopher */
 .font-english {
     font-family: 'Philosopher', sans-serif;
+    /* 强制普通字重，防止浏览器找不到粗体字库时强行把字母“压扁拉粗” */
     font-weight: normal;
 }
 
-/* 【P.189, P.194, P.238】群组选择器：用逗号隔开，统一设置大中小标题的手机端字号与居中对齐 */
+/* 【群组选择器】用逗号隔开多个类名，让 3 种标题共用一套基础样式，减少重复代码 */
 .page-title,
 .heading-large,
 .heading-medium {
@@ -69,28 +76,30 @@ img {
     margin-bottom: 1rem;
 }
 
-/* 【P.195 - P.197】圆角交互按钮：inline-block 让 a 标签既能通过 text-align 居中，又能撑开内边距 padding */
+/* 【通用圆角交互按钮】使用在主页 About 按钮和联系页 Email 按钮上 */
 .btn {
+    /* inline-block 魔法：既能像文字一样受 text-align: center 居中，又能设置 padding 撑大按钮 */
     display: inline-block;
     font-size: 1.5rem;
-    background-color: #0bd;
+    background-color: #0bd; /* 品牌强调色：清爽青蓝色 */
     color: #fff;
-    border-radius: 8px;
-    padding: .75rem 1.5rem;
-    /* 【P.197 核心动画】设置 0.5 秒过渡时间，让鼠标悬停变色丝滑渐变，不再“啪”地生硬切换 */
+    border-radius: 8px;     /* 四个角变成柔和的 8px 圆角 */
+    padding: .75rem 1.5rem; /* 上下内边距 0.75rem，左右内边距 1.5rem */
+    /* 【动画过渡】鼠标放上去变色时花 0.5 秒平滑渐变，而不是生硬地瞬间闪烁 */
     transition: .5s;
 }
 
-/* 【P.196】鼠标悬停在按钮上时，背景变为深青色 */
+/* 【伪类选择器 :hover】当鼠标光标悬停在按钮上方时触发深蓝色 */
 .btn:hover {
     background-color: #0090aa;
-    /* 【选做 4-12｜P.218-P.220】如果想体验按钮缩放/旋转/位移，可取消下一行的注释： */
+    /* （选做 4-12 P.218）如果想让按钮悬停时顺便放大 1.2 倍，把下面这行前后的注释符号删掉即可： */
     /* scale: 1.2; */
 }
 
 
 /* ==========================================================================
-   3. 网站头部与导航栏样式（对应书本 P.186 - P.191）
+   第 3 节：全站通用头部与导航栏（第4章 P.186 - P.187）
+   框架说明：四个页面顶部共用的 Logo 与导航菜单。
 ========================================================================== */
 .page-header {
     padding-top: .5rem;
@@ -100,13 +109,13 @@ img {
     width: 210px;
 }
 
-/* 【P.187】主导航菜单：使用 Flexbox 让原本竖排的 li 列表横向居中排列，gap 控制间距 */
+/* 主导航栏：使用 Flexbox（弹性盒子）让原本竖排的 <li> 变成横向居中排列 */
 .main-nav {
-    display: flex;
-    justify-content: center;
-    gap: 2.5rem;
+    display: flex;           /* 开启弹性布局，子元素瞬间横排 */
+    justify-content: center; /* 主轴（水平方向）居中对齐 */
+    gap: 2.5rem;             /* 菜单项之间的均匀缝隙 */
     font-size: 1.5rem;
-    list-style: none;
+    list-style: none;        /* 消除无序列表 <ul> 默认的黑圆点 */
 }
 
 .main-nav a {
@@ -119,21 +128,22 @@ img {
 
 
 /* ==========================================================================
-   4. 首屏与子页面封面背景图（对应书本 P.190, P.229）
-   原理提醒：因为 style.css 在 css 文件夹内，所以必须用 ../ 退回上一级才能进入 images 文件夹！
+   第 4 节：首屏与子页面封面通用样式（第4章 P.190 & 第5章 P.229）
+   路径原理：style.css 藏在 css 文件夹里，所以必须用 ../ 退回上一级，再进 images 找图！
 ========================================================================== */
-/* 【P.190】主页封面背景设置 */
+/* 主页全屏大封面公共属性 */
 .cover {
-    background-size: cover;
-    background-position: center bottom;
+    background-size: cover;          /* 保持原图比例缩放，直到完全铺满区域不留白 */
+    background-position: center bottom; /* 以图片底部居中作为对齐基准 */
     height: 800px;
 }
 
+/* 主页专属背景图（手机端小尺寸图 -s.webp，加载更快） */
 .cover-home {
     background-image: url(../images/cover-home-s.webp);
 }
 
-/* 【P.229】子页面（如新闻页）通用封面设置：高度比主页略矮，底部留出 4rem 外边距 */
+/* 次级页面（News / Menu / Contact）共用的封面尺寸与底部留白 */
 .sub-cover {
     background-size: cover;
     background-position: center bottom;
@@ -141,18 +151,19 @@ img {
     margin-bottom: 4rem;
 }
 
+/* 新闻页专属背景图（手机端） */
 .cover-news {
     background-image: url(../images/cover-news-s.webp);
 }
 
 
 /* ==========================================================================
-   5. Chapter 4 主页专属：About 介绍区（对应书本 P.193）
+   第 5 节：第4章主页专属 — About 单栏介绍区（P.193）
 ========================================================================== */
 .about {
-    max-width: 736px;
+    max-width: 736px;     /* 单栏长文字最宽限制在 736px，防止单行字太长导致眼睛读累 */
     padding: 0 1.5rem;
-    margin: 3rem auto 4rem;
+    margin: 3rem auto 4rem; /* 上 3rem、左右 auto 自动居中、下 4rem */
 }
 
 .about p {
@@ -161,9 +172,8 @@ img {
 
 
 /* ==========================================================================
-   6. Chapter 5 新闻页专属：主文章区与侧边栏（对应书本 P.232 - P.239）
+   第 6 节：第5章新闻页专属 — 主文章与侧边栏（P.232 - P.239）
 ========================================================================== */
-/* 【P.232】主文章底部外边距（手机端上下堆叠时，与下方侧边栏拉开距离） */
 .post {
     margin-bottom: 3rem;
 }
@@ -173,20 +183,20 @@ img {
     margin-bottom: 1.25rem;
 }
 
-/* 【P.233】分类标签与日期容器：开启 Flexbox 横向排列 */
+/* 分类标签 + 发布日期容器：用 Flexbox 横排并加 1rem 缝隙 */
 .post-info {
     display: flex;
     gap: 1rem;
     margin-bottom: 2rem;
 }
 
-/* 【P.233 - P.234】文章分类小标签：同样开启 Flexbox 让多个分类横向并排 */
 .post-cat {
     display: flex;
     gap: .5rem;
     list-style: none;
 }
 
+/* 将分类文字装饰成米色圆角小标签 */
 .post-cat a {
     color: #432;
     background-color: #faf7f0;
@@ -203,19 +213,18 @@ img {
     font-size: .875rem;
 }
 
-/* 【P.236】文章缩略图：添加 16px 圆角，营造柔和亲切的视觉印象 */
 .post-thumbnail {
     border-radius: 16px;
     margin-bottom: 1.5rem;
 }
 
-/* 【P.236】文章正文段落：line-height: 2 加宽行距，提升长文阅读体验 */
+/* 新闻正文段落：行高拉大到 2 倍，增加呼吸感，大幅提升长文阅读体验 */
 .post p {
     margin-bottom: 1.5rem;
     line-height: 2;
 }
 
-/* 【P.239】侧边栏菜单列表 */
+/* 侧边栏分类与归档菜单 */
 .side-menu {
     list-style: none;
     text-align: center;
@@ -223,10 +232,12 @@ img {
 }
 
 .side-menu li {
+    /* 每一项下方画一条柔和的浅灰分割线（避免生硬纯黑线） */
     border-bottom: 1px solid #c9c2bc;
 }
 
-/* 【P.239 极重要技巧！】将 a 标签设为 display: block 块级元素，让整行空白区域都能点击！ */
+/* 【提升用户体验核心技巧 P.239】
+   将 <a> 从行内元素转为 display: block 块级元素，让整行空白都变成可点击热区！ */
 .side-menu a {
     color: #432;
     display: block;
@@ -239,7 +250,7 @@ img {
 
 
 /* ==========================================================================
-   7. 全站通用底部：页脚信息表格与版权栏（对应书本 P.202 - P.205）
+   第 7 节：全站通用底部 — 页脚信息表与版权栏（第4章 P.202 - P.205）
 ========================================================================== */
 .page-footer {
     background-image: url(../images/footer-s.webp);
@@ -248,13 +259,13 @@ img {
     padding-top: 12rem;
 }
 
-/* 【P.202】店铺信息表格：border-spacing: 0 消除单元格之间的默认空隙 */
+/* 店铺信息两列表格：主页底部与联系页都复用这个类名 */
 .info {
     width: 100%;
     max-width: 544px;
     margin: auto;
     padding: 0 1.5rem;
-    border-spacing: 0;
+    border-spacing: 0; /* 消除表格单元格之间的默认细缝，让底边线连成一条完整直线 */
 }
 
 .info th,
@@ -272,7 +283,7 @@ img {
     padding: 1rem 0;
 }
 
-/* 【P.205】最底部深咖啡色版权栏 */
+/* 最底部的深咖啡色版权条 */
 .copyright {
     background-color: #432;
     text-align: center;
@@ -283,12 +294,102 @@ img {
 
 
 /* ==========================================================================
-   8. 桌面端响应式媒体查询（Desktop Media Query｜对应书本 P.208 - P.214, P.240 - P.247）
-   核心原理：遵循 Mobile First（移动端优先）原则，当浏览器窗口宽度 >= 800px（如你的 Mac 屏幕）时，
-             自动触发大括号内的样式，覆盖上方的手机端设置！
+   ★【第 8 节｜第6章已合并】菜单页手机端样式（P.257 - P.259, P.268）
+   框架说明：注入菜单页头图，开启 CSS Grid 手机端 2 列平铺，并用 object-fit 防止图片压扁变形。
+========================================================================== */
+.cover-menu {
+    background-image: url(../images/cover-menu-s.webp);
+}
+
+/* 9 宫格菜单父容器 */
+.grid {
+    display: grid;                       /* 开启二维网格布局（CSS Grid） */
+    gap: 2rem 1.5rem;                    /* 缝隙：上下行距 2rem，左右列距 1.5rem */
+    grid-template-columns: repeat(2, 1fr); /* 手机端分成 2 列，每列平分 1 份等宽空间 */
+    text-align: center;
+}
+
+/* 每张菜品卡片的图片 */
+.item img {
+    aspect-ratio: 1 / 1; /* 强行把图片框锁定为 1:1 正方形 */
+    object-fit: cover;   /* 【P.268 关键防变形】保持食物原本比例，自动裁掉多余边缘填满正方形 */
+    border-radius: 16px;
+}
+
+.item p {
+    font-size: .875rem;
+    margin-bottom: .5rem;
+}
+
+
+/* ==========================================================================
+   ★【第 9 节｜第7章已合并】联系页手机端样式（P.277 - P.294）
+   框架说明：注入联系页头图、让 Google 地图和 YouTube 视频 100% 自适应缩放、美化邮件卡片。
+========================================================================== */
+.cover-contact {
+    background-image: url(../images/cover-contact-s.webp);
+}
+
+/* 店铺信息 + 地图大区块间距 */
+.location {
+    margin-bottom: 3.5rem;
+}
+
+.location-info {
+    margin-bottom: 2rem;
+}
+
+/* 后代选择器：只去掉 .location-info 里面那个 .info 表格的左右内边距，不影响页脚里的表格 */
+.location-info .info {
+    padding: 0;
+}
+
+/* 【P.281 必写！】Google 地图与 YouTube 复制出的 iframe 宽度是写死的，
+   写 width: 100% 强迫它乖乖适应手机屏幕宽度，绝不超出右边界 */
+iframe {
+    width: 100%;
+}
+
+/* 【P.284】一键发邮件卡片区块（提示：想按 P.284 改成浅灰底，可将 #faf7f0 改为 #f7f7f7） */
+.email {
+    max-width: 916px;
+    background-color: #faf7f0;
+    border-radius: 48px;
+    padding: 1.5rem 2.5rem 2.5rem;
+    margin: 0 auto 2rem; /* 配合 max-width，使用左右 auto 实现整张卡片水平居中 */
+}
+
+.email p {
+    margin: 1rem 0 2rem;
+}
+
+/* 社交媒体板块（Instagram / X / YouTube）每个项目的底部间距 */
+.sns-item {
+    margin-bottom: 2rem;
+}
+
+.sns-item .heading-medium {
+    margin-bottom: .5rem;
+}
+
+/* 【P.294】锁定 YouTube 视频相框永远为 16:9 宽银幕，高度 100% 撑满不留黑边 */
+.sns-youtube {
+    aspect-ratio: 16 / 9;
+}
+
+.sns-youtube iframe {
+    height: 100%;
+}
+
+
+/* ==========================================================================
+   第 10 节：桌面端响应式媒体查询（覆盖第4～7章全部电脑大屏效果！）
+   核心原理：必须写在整个 CSS 文件最底部！当浏览器窗口宽度 >= 800px（如你的 Mac 屏幕）时，
+             大括号里的所有规则自动生效，覆盖上方的手机端排版。
 ========================================================================== */
 @media (min-width: 800px) {
-    /* 【P.209, P.240】在大屏幕上放大各级标题字号 */
+
+    /* ----- 【第4章｜电脑端标题放大与头部两端对齐（P.209 - P.213）】 ----- */
     .page-title {
         font-size: 5rem;
     }
@@ -301,7 +402,7 @@ img {
         font-size: 2rem;
     }
 
-    /* 【P.210】头部导航栏：在电脑端开启 Flexbox，让左侧 Logo 与右侧菜单两端对齐（space-between） */
+    /* 头部导航：电脑端开启 Flexbox，让 Logo 靠最左、导航菜单靠最右 */
     .page-header {
         display: flex;
         justify-content: space-between;
@@ -312,13 +413,13 @@ img {
         font-size: 2rem;
     }
 
-    /* 【P.241】子页面封面高度调整 */
+    /* 子页面封面高度在电脑端适当调矮，露出更多下方正文 */
     .sub-cover {
         height: 400px;
         margin-bottom: 6rem;
     }
 
-    /* 【P.213】主页封面：切换为电脑端高清大图 cover-home-l.webp */
+    /* 主页换上电脑端高清宽屏背景图（-l.webp） */
     .cover-home {
         background-image: url(../images/cover-home-l.webp);
     }
@@ -327,33 +428,35 @@ img {
         margin: 4rem auto 0;
     }
 
-    /* 【P.242】新闻页封面：切换为电脑端高清大图 cover-news-l.webp */
+    /* 页脚换上电脑端高清宽屏背景图 */
+    .page-footer {
+        background-image: url(../images/footer-l.webp);
+    }
+
+
+    /* ----- 【第5章｜新闻页电脑端多栏横排与视觉重排（P.242 - P.247）】 ----- */
     .cover-news {
         background-image: url(../images/cover-news-l.webp);
     }
 
-    /* 【P.243 核心双栏魔法！】给 main 容器开启 Flexbox，让主文章、侧边栏（及广告）横向并排且两端对齐 */
+    /* 开启 Flexbox，让主文章、侧边栏（及选做广告图）从上下堆叠变为左右并排 */
     .news-contents {
         display: flex;
         justify-content: space-between;
     }
 
-    /* 【P.244 & P.246】宽度分配：
-       如果只做 5-6 双栏，.post 宽度可设为 68% 或 70%；
-       如果包含 5-7 选做的第3栏广告 .ad，则将 .post 缩窄为 60% 以腾出空间 */
+    /* 若你在 news.html 保留了 5-7 选做广告 .ad，用 60% 宽度 + order 重排为：广告(1)-文章(2)-侧边栏(3)
+       （提示：如果你删掉了广告 .ad，只需把下面的 width: 60% 改成 70% 即可！） */
     .post {
         width: 60%;
-        /* 【选做 5-7｜P.247】使用 order: 2 让主文章在视觉上排在中间第 2 位 */
         order: 2;
     }
 
     .sidebar {
         width: 22%;
-        /* 【选做 5-7｜P.247】使用 order: 3 让侧边栏排在最右侧第 3 位 */
         order: 3;
     }
 
-    /* 【选做 5-7｜P.247】使用 order: 1 让 HTML 中写在最后的广告图，在电脑端视觉上排在最左侧第 1 位！ */
     .ad {
         order: 1;
     }
@@ -363,8 +466,77 @@ img {
         margin-bottom: 1rem;
     }
 
-    /* 【P.213】页脚背景：切换为电脑端高清大图 footer-l.webp */
-    .page-footer {
-        background-image: url(../images/footer-l.webp);
+
+    /* ----- ★【第6章已合并｜菜单页电脑端 3 列网格与 2×2 大图（P.260 - P.267）】 ----- */
+    .cover-menu {
+        background-image: url(../images/cover-menu-l.webp);
+    }
+
+    .grid {
+        gap: 3rem 2rem;                        /* 电脑端拉大卡片间距，更有呼吸感 */
+        grid-template-columns: repeat(3, 1fr); /* 从手机端 2 列升级为电脑端 3 列平铺 */
+    }
+
+    .item img {
+        margin-bottom: .5rem;
+    }
+
+    .item p {
+        font-size: 1rem;
+    }
+
+    /* 【进阶 6-6 P.265 - P.267】数网格线：让第 1 张主打菜横跨第1~3竖线、纵跨第1~3横线（占4格！） */
+    .item-big {
+        grid-column: 1 / 3;
+        grid-row: 1 / 3;
+    }
+
+    .item-big img {
+        /* P.267 实测微调值：使放大的主图底边刚好与右侧两张小图的文字底部对齐 */
+        height: 94.5%;
+        width: 100%;
+    }
+
+
+    /* ----- ★【第7章已合并｜联系页电脑端地图并排与 SNS 三栏顶端对齐（P.295 - P.297）】 ----- */
+    .cover-contact {
+        background-image: url(../images/cover-contact-l.webp);
+    }
+
+    /* 店铺信息（32%）与 Google 地图（64%）左右并排 */
+    .location {
+        display: flex;
+        gap: 2rem;
+    }
+
+    .location-info {
+        width: 32%;
+    }
+
+    .location-info .info th {
+        padding-left: 2rem;
+    }
+
+    .location-map {
+        width: 64%;
+    }
+
+    .email {
+        margin-bottom: 4rem;
+    }
+
+    /* 【P.297 防变形重点！】社交媒体三栏横向并排 */
+    .sns {
+        display: flex;
+        /* ⚠️ 必须加 align-items: flex-start（顶端对齐）！
+           如果不加，Flexbox 默认会把 YouTube 视频框强行拉长到和旁边 X 时间线一样高，极度扭曲！ */
+        align-items: flex-start;
+        gap: 2rem;
+        margin-bottom: 0;
+    }
+
+    .sns-item {
+        /* flex: 1 让 Instagram、X、YouTube 三个盒子平分整行宽度（各占 1/3） */
+        flex: 1;
     }
 }

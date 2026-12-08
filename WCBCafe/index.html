@@ -1,44 +1,40 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
-    <!-- 【P.178】设置 UTF-8 字符编码，防止日文或中文出现乱码 -->
+    <!-- 基础编码与 SEO 信息（第4章 P.178） -->
     <meta charset="utf-8">
-    <!-- 【P.178】浏览器标签页上显示的网站标题 -->
     <title>WCB Cafe</title>
-    <!-- 【P.178】搜索引擎结果中显示的网站简介（SEO优化） -->
     <meta name="description" content="ブレンドコーヒーとヘルシーなオーガニックフードを提供するカフェ">
-    <!-- 【P.182】响应式视口设置（必写！）：让网页宽度等于设备屏幕真实宽度，初始缩放为 1 -->
+    <!-- 响应式视口设置（第4章 P.182，缺一不可） -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <!-- 【P.216】设置浏览器标签页左上角的小图标 Favicon -->
+    <!-- ★【第7章已合并｜书本 P.298 - P.300】OGP 社交分享预览卡片设置
+         作用：将网页网址分享到 LINE / X / 微信时，自动显示标题、简介与 1200×630 预览大图。
+         注意：在本地 Mac 预览看不到变化，未来上传到真实服务器上线后才会生效！ -->
+    <meta property="og:url" content="http://example.com/index.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="WCB Cafe Home">
+    <meta property="og:description" content="おしゃれなカフェで癒やされてみませんか？無添加の食材で体の中からリフレッシュ。">
+    <meta property="og:image" content="http://example.com/images/ogp.webp">
+
+    <!-- 网站标签页小图标 Favicon（第4章 P.216） -->
     <link rel="icon" type="image/png" href="images/favicon.png">
 
-    <!-- 【P.179 & 课件P.18】1. 通过 CDN 引入重置样式表 ress.min.css（必须放在自己的 CSS 前面！） -->
+    <!-- 严格按“1.重置CSS → 2.网络字体 → 3.自定义CSS”顺序引入（第4章 P.179） -->
     <link rel="stylesheet" href="https://unpkg.com/ress/dist/ress.min.css">
-
-    <!-- 【P.179 & 课件P.18】2. 引入 Google Fonts 的 Philosopher 英文字体 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Philosopher&display=swap" rel="stylesheet">
-
-    <!-- 【P.179】3. 引入我们自己编写的外部样式表 style.css -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <!-- =================================================================
-         【首屏封面区块｜对应书本 P.184 - P.191】
-         框架说明：使用 .cover 定义通用背景属性，.cover-home 定义主页专属背景图
-    ================================================================== -->
+    <!-- 首屏全屏背景封面 + 通用头部导航（第4章 P.184 - P.191） -->
     <div class="cover cover-home">
-        <!-- 网站通用头部：.wrapper 用于限制最大宽度为 1120px 并居中 -->
         <header class="page-header wrapper">
-            <!-- 网站 Logo：外层加 .align-center（居中） 让手机端 Logo 居中显示 -->
             <h1 class="align-center">
                 <a href="index.html"><img class="logo" src="images/logo.svg" alt="WCBカフェ ホーム"></a>
             </h1>
-            <!-- 主导航栏：使用 ul > li 无序列表结构，配合 .font-english 应用英文艺术字体 -->
             <nav>
                 <ul class="main-nav font-english">
                     <li><a href="news.html">News</a></li>
@@ -48,41 +44,32 @@
             </nav>
         </header>
 
-        <!-- 首屏正中央的品牌宣传语（Slogan）下方英文class页面标题英文 -->
         <h2 class="page-title font-english">We'll Make Your Day</h2>
     </div>
 
-    <!-- =================================================================
-         【关于我们单栏介绍区块｜对应书本 P.192 - P.199】
-         框架说明：<section> 代表具有独立主题的内容区块，内部包含标题、正文和跳转按钮
-    ================================================================== -->
+    <!-- 单栏居中品牌介绍区与过渡动画按钮（第4章 P.192 - P.199） -->
     <section class="about">
         <h3 class="heading-large font-english">About Cafe</h3>
         <p>
             WCB CAFEは無添加の厳選食材とおしゃれな店内が魅力のカフェです。心と体に優しい、それでいて飽きのこない空間をご用意しています。
             素材の本来の美味しさを引き出したメニューを楽しみながら、癒しの時間をお過ごしください。
         </p>
-        <!-- 按钮外层套一个 .align-center 容器，使行内块级按钮 .btn 水平居中 -->
         <div class="align-center">
             <a class="btn" href="menu.html">メニューを見る</a>
         </div>
     </section>
 
-    <!-- ================================================================
-         【网站通用底部页脚｜对应书本 P.201 - P.205】
-         框架说明：<footer> 包含店铺基础信息表格 <table> 与最底部的版权声明 .copyright
-    ================================================================== -->
+    <!-- 网站通用底部页脚与版权声明（第4章 P.201 - P.205） -->
     <footer class="page-footer">
         <h3 class="heading-large font-english">Information</h3>
-        <!-- 店铺信息表：tr 代表行，th 代表左侧表头项，td 代表右侧具体内容 -->
         <table class="info">
             <tr>
                 <th>住所</th>
-                <td>東京都中野 0-0 ◯◯◯</td>
+                <td>東京都港区六本木 0-0 ◯◯◯</td>
             </tr>
             <tr>
                 <th>電話</th>
-                <td>01-2345-XXXX</td>
+                <td>03-1111-XXXX</td>
             </tr>
             <tr>
                 <th>営業時間</th>
@@ -94,7 +81,6 @@
             </tr>
         </table>
 
-        <!-- 版权声明：使用 <small> 标签语义化表达版权信息，&copy; 显示为 © -->
         <div class="copyright">
             <small>&copy; 2026 WCB Cafe</small>
         </div>
